@@ -1,0 +1,19 @@
+services:
+  dashboard:
+    build: .
+    container_name: mltb-dashboard
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    env_file: [.env]
+    volumes:
+      - dashboard_data:/app/data
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 100
+    mem_limit: 256m
+    cpus: 1.0
+volumes:
+  dashboard_data:
