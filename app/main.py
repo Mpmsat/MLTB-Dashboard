@@ -1,5 +1,6 @@
 import hmac
 import os
+import re
 from pathlib import Path
 from typing import Any
 import httpx
@@ -76,7 +77,7 @@ async def server(_: str = Depends(require_login)):
 @app.post("/api/tasks/{gid}/cancel")
 async def cancel_task(gid: str, _: str = Depends(require_login),
                       __: None = Depends(require_same_origin)):
-    if not gid or len(gid) > 128:
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", gid):
         raise HTTPException(400, "Invalid task identifier")
     return await bridge("POST", "/api/dashboard/v1/tasks/" + gid + "/cancel", {})
 
