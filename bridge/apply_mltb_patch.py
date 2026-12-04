@@ -62,7 +62,7 @@ def main():
     backup = server.with_name(f"wserver.py.backup-{stamp}")
     shutil.copy2(server, backup)
     shutil.copy2(source_bridge, destination)
-    patched = text.replace(expected, expected + "\\n\\n" + IMPORT + "\\n" + CALL, 1)
+    patched = text.replace(expected, expected + chr(10) + chr(10) + IMPORT + chr(10) + CALL, 1)
     server.write_text(patched, encoding="utf-8")
     print("Bridge files installed. No container was restarted.")
     print(f"Backup: {backup}")
