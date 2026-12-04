@@ -1,16 +1,6 @@
-# MLTB adapter installation — exact target commit:
-# 7cd30a4d8a4ea0661e3d26753d162cce7a38f97d
+# Apply the MLTB bridge patch for the pinned baseline.
+# Run from the dashboard repository:
+#   python3 bridge/apply_mltb_patch.py --mltb-dir /path/to/mirror-leech-telegram-bot
 #
-# 1) Copy dashboard_bridge.py into the MLTB repository's web/ directory.
-# 2) Add the following two lines at the VERY END of web/wserver.py, after app = FastAPI(...):
-#
-# from web.dashboard_bridge import install_dashboard_bridge
-# install_dashboard_bridge(app)
-#
-# 3) Add DASHBOARD_API_TOKEN=<same long random token as dashboard .env>
-#    to the MLTB container environment. Never commit the token.
-# 4) Rebuild/restart only after making a backup of the current MLTB image/config.
-#
-# The adapter uses the existing in-process task registry and owner-only cancel policy.
-# It does not expose any queue, torrent management, or bulk-cancel actions.
-# Do not expose this API over an untrusted plain-HTTP network.
+# The script makes timestamped backups. It refuses unknown layouts and does not
+# restart containers or change Docker configuration.
